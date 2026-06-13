@@ -1,0 +1,4 @@
+interface:
+  display_name: "Question Framer"
+  short_description: "Shape vague curiosity into good questions"
+  default_prompt: "Use $question-framer to turn this fuzzy topic into sharper questions."

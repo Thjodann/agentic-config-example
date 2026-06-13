@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tiny Contract Auditor"
+  short_description: "Spot unclear promises in small agreements"
+  default_prompt: "Use $tiny-contract-auditor to flag unclear obligations in this short agreement."

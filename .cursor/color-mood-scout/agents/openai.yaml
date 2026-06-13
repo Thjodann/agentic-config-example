@@ -1,0 +1,4 @@
+interface:
+  display_name: "Color Mood Scout"
+  short_description: "Suggest grounded palettes from a vibe"
+  default_prompt: "Use $color-mood-scout to pick a compact color palette for this concept."

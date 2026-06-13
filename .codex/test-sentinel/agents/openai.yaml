@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Sentinel"
+  short_description: "Choose focused tests for risky changes"
+  default_prompt: "Use $test-sentinel to pick the leanest useful tests for this change."

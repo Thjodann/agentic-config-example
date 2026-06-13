@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hello World"
+  short_description: "Create a tiny friendly first response"
+  default_prompt: "Use $hello-world to draft a tiny friendly hello-world example."

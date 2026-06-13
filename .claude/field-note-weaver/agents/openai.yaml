@@ -1,0 +1,4 @@
+interface:
+  display_name: "Field Note Weaver"
+  short_description: "Turn rough observations into field notes"
+  default_prompt: "Use $field-note-weaver to organize these observations into field notes."

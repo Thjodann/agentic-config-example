@@ -1,0 +1,4 @@
+interface:
+  display_name: "Breadcrumb Sleuth"
+  short_description: "Trace confusing app paths into clear steps"
+  default_prompt: "Use $breadcrumb-sleuth to turn a messy app path into clear reproduction steps."

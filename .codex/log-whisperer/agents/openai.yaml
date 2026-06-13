@@ -1,0 +1,4 @@
+interface:
+  display_name: "Log Whisperer"
+  short_description: "Summarize noisy logs into next actions"
+  default_prompt: "Use $log-whisperer to diagnose these logs and suggest the next probe."

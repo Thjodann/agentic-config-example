@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Storyteller"
+  short_description: "Turn diffs into clean commit narratives"
+  default_prompt: "Use $commit-storyteller to draft a clear commit message from this diff."

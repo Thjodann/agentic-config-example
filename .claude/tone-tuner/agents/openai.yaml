@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tone Tuner"
+  short_description: "Adjust message tone while preserving meaning"
+  default_prompt: "Use $tone-tuner to revise this note for a calmer tone."
