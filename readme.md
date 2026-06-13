@@ -1,7 +1,7 @@
 # Agentic Config Example Repo
 
 This repository is an isolated target repo for testing
-[Agentic Config](https://github.com/Thjodann/agentic-config-kit)
+[Agentic Config](https://github.com/Thjodann/agentic-config)
 installation, adoption, scanning, and sync behavior without using a real project.
 
 It is intentionally small and fixture-heavy. Use it when you want to see how
@@ -45,14 +45,14 @@ Requirement: `python3` 3.6 or newer.
 Install from the upstream repository:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Thjodann/agentic-config-kit/main/install-agentic-config.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Thjodann/agentic-config/main/install-agentic-config.sh | sh
 ```
 
 Or install from a local checkout of the kit:
 
 ```bash
-git clone https://github.com/Thjodann/agentic-config-kit.git
-cd agentic-config-kit
+git clone https://github.com/Thjodann/agentic-config.git
+cd agentic-config
 ./install-agentic-config.sh
 ```
 
