@@ -1,0 +1,3 @@
+# Fixture Policy
+
+This is a Codex-only execution-policy fixture. It should be detected as unsupported portable guidance by agentic-config.

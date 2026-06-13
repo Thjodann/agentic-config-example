@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fixture Skill"
+  short_description: "Tiny fixture skill asset"
+  default_prompt: "Use $fixture-skill to exercise fixture skill loading."

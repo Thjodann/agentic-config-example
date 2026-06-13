@@ -1,0 +1,6 @@
+name = "fixture-reviewer"
+description = "Codex-native fixture agent for testing agent adoption."
+model = "gpt-5"
+developer_instructions = """
+Review fixture assets for clear naming, small scope, and predictable adoption behavior.
+"""
