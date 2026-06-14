@@ -104,6 +104,16 @@ Expected result:
   mappings.
 - Git tracked files remain unchanged (`git status` stays clean).
 
+**Expected counts (v0.1.2)** — use these to confirm your run matched the drill:
+
+| Step | Expected output |
+| --- | --- |
+| `agentic init --stealth .` | `created 39` · 40 manifest entries across 5 IDEs |
+| `agentic adopt --all` | `adopted 4 native assets` · `9 … still need manual resolution` |
+| `agentic sync` | `Synced 10 canonical assets … -> 52 manifest entries` · 15 tracked outputs skipped |
+| `agentic check` | `In sync: 52 generated entries match .agentic-config/.ai master.` |
+| `git status --short` | *(empty — zero tracked changes)* |
+
 Stealth mode skips tracked native outputs during sync, so the full sequence
 completes end-to-end even though the fixtures contain intentional conflicts. That
 is what makes it the best "just try it safely" path.
@@ -129,13 +139,35 @@ The simplest resolution for this fixture repo is to **keep the newly adopted
 `.ai/` versions and remove the divergent native copies** listed under
 **Canonical conflicts** in `agentic doctor`.
 
-For example, `doctor` currently reports conflicts like:
+To see the **complete** conflict list (all 9), run `agentic status --verbose`.
+As of v0.1.2 this prints the full list instead of truncating it, so you no longer
+need `doctor` just to read every entry. For this fixture the nine conflicts are:
 
 ```text
 .claude/skills/fixture-skill/SKILL.md
 .codex/agents/fixture-reviewer.toml
+.codex/skills/fixture-skill/SKILL.md
+.continue/prompts/fixture-summarize.md
 .cursor/rules/fixture-repo-guidance.mdc
-...
+.cursor/skills/fixture-skill/SKILL.md
+.devin/rules/fixture-repo-guidance.md
+.windsurf/rules/fixture-repo-guidance.md
+.windsurf/skills/fixture-skill/SKILL.md
+```
+
+The easy resolution is to keep the adopted `.ai/` copies and delete those nine
+divergent native files:
+
+```bash
+rm .claude/skills/fixture-skill/SKILL.md \
+   .codex/agents/fixture-reviewer.toml \
+   .codex/skills/fixture-skill/SKILL.md \
+   .continue/prompts/fixture-summarize.md \
+   .cursor/rules/fixture-repo-guidance.mdc \
+   .cursor/skills/fixture-skill/SKILL.md \
+   .devin/rules/fixture-repo-guidance.md \
+   .windsurf/rules/fixture-repo-guidance.md \
+   .windsurf/skills/fixture-skill/SKILL.md
 ```
 
 After resolving those conflicts:
@@ -153,6 +185,16 @@ Expected result:
 - `agentic doctor` may still report informational items: Cursor-visible overlaps,
   degraded mappings, and the intentional Codex-only policy fixture in
   `.codex/rules`.
+
+**Expected counts (v0.1.2)** — use these to confirm your run matched the drill:
+
+| Step | Expected output |
+| --- | --- |
+| `agentic init .` | `created 39` · 40 manifest entries across 5 IDEs |
+| `agentic adopt --all` | `adopted 4 native assets` · `9 … still need manual resolution` |
+| `agentic sync` (after deleting the 9 natives) | `Synced 10 canonical assets … -> 67 manifest entries` |
+| `agentic check` | `In sync: 67 generated entries match .ai master.` |
+| `agentic doctor` (informational) | 1 Codex-only · 6 Cursor-visible overlaps · 14 degraded mappings |
 
 ## Why `adopt --all` Reports Conflicts
 
